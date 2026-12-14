@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>library/ · theycallmethreat.sh</title>
+<meta name="description" content="Searchable library of public indicators: IPs, domains, URLs, hashes, emails, software, aliases and wallets of scammers, cybercrime crews and state-sponsored groups. Export as txt, csv, json or sh.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="alternate" type="application/json" href="../data/threats.json" title="theycallmethreat.sh library (json)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="path" href="../" aria-label="theycallmethreat.sh home">~/theycallmethreat.sh/<b>library</b></a>
+  <nav aria-label="Main">
+    <a href="../">main</a>
+    <a href="./" aria-current="page">library</a>
+    <a href="#feeds">feeds</a>
+    <a href="https://github.com/GotUrBack-Public/TheCallMeThreat">source</a>
+  </nav>
+</header>
+
+<main id="main" class="lib">
+  <div class="lib-head">
+    <h1>library/</h1>
+    <p id="lib-summary"># loading indicators…</p>
+  </div>
+
+  <div id="sample-note" hidden></div>
+
+  <form class="cmd" id="filters" role="search" aria-label="Filter indicators">
+    <div class="cmd-line">
+      <span class="p" aria-hidden="true">$</span>
+      <span class="composed" id="composed" aria-hidden="true">threat ls</span>
+      <span class="grep">
+        <label for="q">| grep -i</label>
+        <input id="q" name="q" type="search" placeholder="value, alias, tag or TCT-id" autocomplete="off" spellcheck="false" autocapitalize="off">
+      </span>
+    </div>
+    <div class="flags">
+      <fieldset class="flagset" id="f-type"><legend>--type</legend></fieldset>
+      <fieldset class="flagset" id="f-kind"><legend>--kind</legend></fieldset>
+      <fieldset class="flagset" id="f-status"><legend>--status</legend></fieldset>
+      <div class="flagset">
+        <label for="actor" class="legendish">--actor</label>
+        <select id="actor" name="actor"><option value="">all</option></select>
+      </div>
+      <fieldset class="flagset" id="f-sort"><legend>--sort</legend></fieldset>
+      <fieldset class="flagset" id="f-view"><legend>--values</legend></fieldset>
+    </div>
+  </form>
+
+  <div class="result">
+    <p id="count" aria-live="polite" role="status"># loading</p>
+    <div class="exports" role="group" aria-label="Export the indicators shown">
+      <button type="button" data-export="txt"><span class="redir" aria-hidden="true">&gt;</span>iocs.txt</button>
+      <button type="button" data-export="csv"><span class="redir" aria-hidden="true">&gt;</span>iocs.csv</button>
+      <button type="button" data-export="json"><span class="redir" aria-hidden="true">&gt;</span>iocs.json</button>
+      <button type="button" data-export="sh"><span class="redir" aria-hidden="true">&gt;</span>iocs.sh</button>
+    </div>
+  </div>
+
+  <table class="ioc">
+    <caption class="sr-only">Indicators matching the filters. Select a value for details.</caption>
+    <thead>
+      <tr>
+        <th scope="col">value</th>
+        <th scope="col">type</th>
+        <th scope="col">actor</th>
+        <th scope="col">confidence</th>
+        <th scope="col">first seen</th>
+        <th scope="col">last seen</th>
+        <th scope="col"><span class="sr-only">copy</span></th>
+      </tr>
+    </thead>
+    <tbody id="rows">
+      <tr><td colspan="7" class="noscript"><noscript>The library needs JavaScript. Raw data: <a href="../data/threats.json">data/threats.json</a>.</noscript></td></tr>
+    </tbody>
+  </table>
+
+  <section class="actors" aria-labelledby="actors-h">
+    <h2 id="actors-h">actors/</h2>
+    <ul class="actor-list" id="actor-list"></ul>
+  </section>
+
+  <section class="feedlist" id="feeds" aria-labelledby="feeds-h">
+    <h2 id="feeds-h">feeds/</h2>
+    <p class="c"># blocklist-ready, one value per line, inactive indicators left out</p>
+    <p><a href="../feeds/ip.txt">ip.txt</a>&ensp;<a href="../feeds/domain.txt">domain.txt</a>&ensp;<a href="../feeds/url.txt">url.txt</a>&ensp;<a href="../feeds/hash.txt">hash.txt</a>&ensp;<a href="../feeds/email.txt">email.txt</a>&ensp;<a href="../feeds/wallet.txt">wallet.txt</a></p>
+    <p><a href="../feeds/all.csv">all.csv</a>&ensp;<a href="../feeds/threat.sh">threat.sh</a>&ensp;<a href="../data/threats.json">threats.json</a> <span class="c"># everything, with status</span></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="tlp">TLP:CLEAR</span>
+  <span>shareable without restriction. check before you block.</span>
+  <span class="dim">exit 0</span>
+</footer>
+
+<script type="module" src="../assets/js/library.js"></script>
+</body>
+</html>
