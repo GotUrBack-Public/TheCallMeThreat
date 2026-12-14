@@ -4,30 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Independent cyber threat intelligence and evidence-based research.">
-<title>TheyCallMeThreat — Independent Cyber Intelligence</title>
-<style>
-:root{color-scheme:dark;--bg:#0b100e;--panel:#101813;--ink:#dce7df;--muted:#a1b3a7;--green:#82e6a3;--line:#26382d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}a{color:var(--green);text-underline-offset:.25em}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}main,header,footer{max-width:980px;margin:auto;padding:24px}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:18px}nav a{text-decoration:none}section{margin:48px 0}h1{font-size:clamp(1.75rem,6vw,4rem);line-height:1.15;letter-spacing:-.06em;overflow-wrap:anywhere;margin:16px 0;color:var(--green)}h2{font-size:1.2rem;color:var(--green)}p{max-width:70ch}.muted{color:var(--muted)}.terminal{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:clamp(18px,4vw,36px)}.terminal-top{border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--muted);font-size:.85rem}.prompt{color:var(--green)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.tile{border:1px solid var(--line);padding:18px;border-radius:6px}.tile h3{margin:0;font-size:1rem}.tile p{margin-bottom:0;color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.skip{position:absolute;left:8px;top:-100px;background:var(--bg);padding:8px}.skip:focus{top:8px}
-</style>
+<meta name="theme-color" content="#000000">
+<title>theycallmethreat.sh</title>
+<meta name="description" content="i love shell. so what? public indicators of scammers, cybercrime crews and state-sponsored hacking groups: IPs, domains, URLs, hashes, software and aliases. Dated, sourced, defanged.">
+<meta property="og:title" content="theycallmethreat.sh">
+<meta property="og:description" content="they call it threat. i call it live. Public IOCs of scammers, crews and state-sponsored groups.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/martian-mono-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="alternate" type="application/json" href="data/threats.json" title="theycallmethreat.sh library (json)">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><strong class="prompt">TCT<span aria-hidden="true">_</span></strong><nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#research">Research</a><a href="#standards">Standards</a></nav></header>
-<main id="main">
-<section class="terminal" aria-labelledby="heading">
-<div class="terminal-top">theycallmethreat.sh / research terminal</div>
-<p class="prompt">$ whoami</p>
-<h1 id="heading">TheyCallMeThreat<span aria-hidden="true">_</span></h1>
-<p>Independent cyber threat intelligence.</p>
-<p class="muted">Making the invisible visible. Evidence over assumptions.</p>
-<p class="prompt">[status] Initiative initialized. Research pending.</p>
-<a href="https://github.com/GotUrBack-Public/TheCallMeThreat">View source repository</a>
-</section>
-<section id="mission"><h2>01 / Mission</h2><p>We aim to protect people through transparent, evidence-based research into phishing, online fraud and publicly attributable cyber operations. Our work is defensive, politically independent and grounded in lawful research.</p></section>
-<section id="research"><h2>02 / Research</h2><div class="grid"><article class="tile"><h3>Phishing &amp; fraud</h3><p>Document deceptive websites and provide actionable protection guidance.</p></article><article class="tile"><h3>Threat intelligence</h3><p>Explain documented campaigns, methods and indicators with source context.</p></article><article class="tile"><h3>Public reports</h3><p>No verified reports have been published yet.</p></article></div></section>
-<section id="standards"><h2>03 / Research standards</h2><p>No unauthorized access. No retaliation. No unsupported accusations. No publication of victim data. Findings will include sources, confidence levels and limitations.</p><a href="https://github.com/GotUrBack-Public/TheCallMeThreat/blob/main/METHODOLOGY.md">Read the research methodology</a></section>
+<a class="skip" href="#src">Skip to content</a>
+
+<header class="bar">
+  <a class="path" href="./" aria-label="theycallmethreat.sh home">~/<b>theycallmethreat.sh</b></a>
+  <nav aria-label="Main">
+    <a href="./" aria-current="page">main</a>
+    <a href="library/">library</a>
+    <a href="#feeds">feeds</a>
+    <a href="https://github.com/GotUrBack-Public/TheCallMeThreat">source</a>
+  </nav>
+</header>
+
+<main id="src" class="src">
+
+  <h1 class="l hero"><span class="bang">#!</span>/bin/live</h1>
+  <p class="l tag"><span class="q">#</span> i love shell. so what?</p>
+  <p class="l tag"><span class="q">#</span> let me create my .sh files.</p>
+  <p class="l tag"><span class="q">#</span> they call it threat. i call it live.<span class="cursor" aria-hidden="true"></span></p>
+  <div class="l" aria-hidden="true"></div>
+  <p class="l c"># public indicators of scammers, cybercrime crews and state-sponsored</p>
+  <p class="l c"># hacking groups: ips, domains, urls, hashes, software, aliases.</p>
+  <p class="l c"># every entry is dated, sourced and defanged. take them, block them.</p>
+  <div class="l" aria-hidden="true"></div>
+
+  <h2 class="sr-only">How entries get in</h2>
+  <div class="l"><span class="k">set</span> -o <span class="opt s">sourced</span> <span class="c"># every entry names where it came from</span></div>
+  <div class="l"><span class="k">set</span> -o <span class="opt s">dated</span> <span class="c"># first seen and last seen, in utc</span></div>
+  <div class="l"><span class="k">set</span> -o <span class="opt s">defanged</span> <span class="c"># 198.51.100[.]23 until you copy it raw</span></div>
+  <div class="l"><span class="k">set</span> -o <span class="opt s">aged</span> <span class="c"># old infrastructure gets marked inactive, ips change owners</span></div>
+  <div class="l"><span class="k">set</span> -o <span class="opt s">no-doxxing</span> <span class="c"># handles and aliases yes, private names and victims no</span></div>
+  <div class="l"><span class="k">set</span> -o <span class="opt s">correctable</span> <span class="c"># wrong entry? open an issue, the fix is public</span></div>
+  <div class="l" aria-hidden="true"></div>
+  <div class="l"><span class="k">readonly</span> LIBRARY=<span class="q">"</span><a class="s" href="library/">./library/</a><span class="q">"</span> <span class="c" id="summary"># loading…</span></div>
+  <div class="l" aria-hidden="true"></div>
+
+  <h2 class="l"><span class="fn">stats</span><span aria-hidden="true">() {</span></h2>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> wc -l library/*</div>
+  <div id="stats">
+    <div class="l in1 c"># the library loads with javascript, or: curl -s https://theycallmethreat.sh/data/threats.json | jq</div>
+  </div>
+  <div class="l" aria-hidden="true">}</div>
+  <div class="l" aria-hidden="true"></div>
+
+  <h2 class="l"><span class="fn">latest</span><span aria-hidden="true">() {</span></h2>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> tail -n 8 library/all.log</div>
+  <div id="latest"></div>
+  <div class="l" aria-hidden="true">}</div>
+  <div class="l" aria-hidden="true"></div>
+
+  <h2 class="l"><span class="fn">actors</span><span aria-hidden="true">() {</span></h2>
+  <div class="l in1 c"># who's in the library, and what else they're called</div>
+  <div id="actors"></div>
+  <div class="l" aria-hidden="true">}</div>
+  <div class="l" aria-hidden="true"></div>
+
+  <h2 class="l" id="feeds"><span class="fn">feeds</span><span aria-hidden="true">() {</span></h2>
+  <div class="l in1 c"># one indicator per line. inactive ones are left out. for your</div>
+  <div class="l in1 c"># firewall, your siem, or your own .sh files.</div>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> curl -s <a href="feeds/ip.txt">https://theycallmethreat.sh/feeds/ip.txt</a></div>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> curl -s <a href="feeds/domain.txt">https://theycallmethreat.sh/feeds/domain.txt</a></div>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> curl -s <a href="feeds/url.txt">https://theycallmethreat.sh/feeds/url.txt</a></div>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> curl -s <a href="feeds/hash.txt">https://theycallmethreat.sh/feeds/hash.txt</a></div>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> curl -s <a href="feeds/all.csv">https://theycallmethreat.sh/feeds/all.csv</a> <span class="c"># everything, with status</span></div>
+  <div class="l in1"><span class="p" aria-hidden="true">$</span> <span class="k">source</span> &lt;(curl -s <a href="feeds/threat.sh">https://theycallmethreat.sh/feeds/threat.sh</a>)</div>
+  <div class="l in1 c"># gives you bash arrays: "${THREAT_IP[@]}", "${THREAT_DOMAIN[@]}", …</div>
+  <div class="l" aria-hidden="true">}</div>
+  <div class="l" aria-hidden="true"></div>
+
+  <h2 class="l"><span class="fn">contact</span><span aria-hidden="true">() {</span></h2>
+  <div class="l in1 c"># corrections, tips, takedown requests. no victim data in public issues.</div>
+  <div class="l in1"><span class="k">open</span> <a href="https://github.com/GotUrBack-Public/TheCallMeThreat/issues">https://github.com/GotUrBack-Public/TheCallMeThreat/issues</a></div>
+  <div class="l" aria-hidden="true">}</div>
+  <div class="l" aria-hidden="true"></div>
+
+  <div class="l"><span class="k">exec</span> <a class="exec" href="library/">./library/</a></div>
 </main>
-<footer>TheyCallMeThreat / Independent research initiative · Initial release</footer>
+
+<footer class="foot">
+  <span class="tlp">TLP:CLEAR</span>
+  <span>shareable without restriction. check before you block.</span>
+  <span class="dim">exit 0</span>
+</footer>
+
+<script type="module" src="assets/js/home.js"></script>
 </body>
 </html>

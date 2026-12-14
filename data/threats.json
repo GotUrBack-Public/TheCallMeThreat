@@ -1,0 +1,399 @@
+{
+  "updated": "2026-12-14",
+  "actors": [
+    {
+      "id": "glass-heron",
+      "name": "GLASS HERON",
+      "kind": "state",
+      "aliases": [
+        "SAMPLE-APT-01",
+        "Paper Lantern",
+        "TA-SAMPLE-9"
+      ],
+      "origin": "fictional",
+      "confidence": "medium",
+      "summary": "Sample entry. Espionage group that targets ministries and NGOs with spear-phishing and a custom loader. Replace with your own research.",
+      "refs": [],
+      "sample": true
+    },
+    {
+      "id": "null-orchard",
+      "name": "NULL ORCHARD",
+      "kind": "crew",
+      "aliases": [
+        "orchardops",
+        "SAMPLE-FIN-02"
+      ],
+      "origin": "fictional",
+      "confidence": "medium",
+      "summary": "Sample entry. Ransomware affiliate crew. Gets in through stolen VPN credentials, then deploys a renamed remote-access tool.",
+      "refs": [],
+      "sample": true
+    },
+    {
+      "id": "parcel-ghost",
+      "name": "PARCEL GHOST",
+      "kind": "scam",
+      "aliases": [
+        "redelivery-team",
+        "SAMPLE-SCAM-03"
+      ],
+      "origin": "fictional",
+      "confidence": "high",
+      "summary": "Sample entry. Parcel-redelivery SMS scam with fake payment pages that harvest card data.",
+      "refs": [],
+      "sample": true
+    }
+  ],
+  "indicators": [
+    {
+      "id": "TCT-0001",
+      "type": "ip",
+      "value": "198.51.100.23",
+      "actor": "glass-heron",
+      "first_seen": "2026-09-02",
+      "last_seen": "2026-12-01",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "c2",
+        "loader"
+      ],
+      "note": "Loader beacons here over HTTPS every 300 s.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0002",
+      "type": "ip",
+      "value": "203.0.113.77",
+      "actor": "glass-heron",
+      "first_seen": "2026-07-14",
+      "last_seen": "2026-08-30",
+      "status": "inactive",
+      "confidence": "medium",
+      "tags": [
+        "c2"
+      ],
+      "note": "Earlier C2. Went dark end of August; the range may have been reassigned since.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0003",
+      "type": "domain",
+      "value": "ministry-docs-share.example",
+      "actor": "glass-heron",
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-12-01",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "phishing",
+        "lure"
+      ],
+      "note": "Hosts the document lure that drops the loader.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0004",
+      "type": "url",
+      "value": "https://ministry-docs-share.example/view/briefing-q4.html",
+      "actor": "glass-heron",
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-11-20",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "phishing",
+        "lure"
+      ],
+      "note": "Landing page sent in the spear-phishing mails.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0005",
+      "type": "hash",
+      "value": "134b0157c9b8dfd287ad01a555e7097ab78a3c048d97c65fbd687ed299dec66e",
+      "actor": "glass-heron",
+      "first_seen": "2026-09-02",
+      "last_seen": "2026-12-01",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "loader",
+        "dll"
+      ],
+      "note": "SHA-256 of the loader DLL (sample hash of a harmless string).",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0006",
+      "type": "software",
+      "value": "HERONLOAD",
+      "actor": "glass-heron",
+      "first_seen": "2026-07-14",
+      "last_seen": "2026-12-01",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "loader",
+        "custom"
+      ],
+      "note": "Custom loader. Side-loads through a signed binary and decrypts its payload with RC4.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0007",
+      "type": "email",
+      "value": "press-office@ministry-docs-share.example",
+      "actor": "glass-heron",
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-11-20",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "sender",
+        "phishing"
+      ],
+      "note": "From-address of the spear-phishing wave.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0008",
+      "type": "ip",
+      "value": "2001:db8:4f::12",
+      "actor": "null-orchard",
+      "first_seen": "2026-10-11",
+      "last_seen": "2026-12-09",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "vpn-bruteforce"
+      ],
+      "note": "Source of the VPN password-spraying runs.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0009",
+      "type": "ip",
+      "value": "192.0.2.144",
+      "actor": "null-orchard",
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-12-09",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "exfil"
+      ],
+      "note": "Exfiltration target over rclone.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0010",
+      "type": "domain",
+      "value": "orchard-leaks.invalid",
+      "actor": "null-orchard",
+      "first_seen": "2026-10-25",
+      "last_seen": "2026-12-12",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "leak-site"
+      ],
+      "note": "Clearnet mirror of the leak site.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0011",
+      "type": "hash",
+      "value": "84ae398e04f40788539ae70e807946c935a5d06ee09d2ec098b5dee11ff37523",
+      "actor": "null-orchard",
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-12-09",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "ransomware",
+        "encryptor"
+      ],
+      "note": "SHA-256 of the Linux encryptor (sample hash of a harmless string).",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0012",
+      "type": "hash",
+      "value": "8f350683b0f59d5026da823eb045ce7cbfb36b5c",
+      "actor": "null-orchard",
+      "first_seen": "2026-10-28",
+      "last_seen": "2026-11-15",
+      "status": "unknown",
+      "confidence": "low",
+      "tags": [
+        "dropper"
+      ],
+      "note": "SHA-1 of a dropper seen once. Low confidence until a second sighting.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0013",
+      "type": "software",
+      "value": "renamed AnyDesk (svchost-update.exe)",
+      "actor": "null-orchard",
+      "first_seen": "2026-10-20",
+      "last_seen": "2026-12-09",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "rmm",
+        "living-off-the-land"
+      ],
+      "note": "Legitimate remote-access tool, renamed to look like a Windows update service.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0014",
+      "type": "alias",
+      "value": "orchard_negotiator",
+      "actor": "null-orchard",
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-12-12",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "handle",
+        "negotiation"
+      ],
+      "note": "Handle used in the ransom negotiation chat.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0015",
+      "type": "wallet",
+      "value": "bc1q0000demo0000wallet0000not0real0000",
+      "actor": "null-orchard",
+      "first_seen": "2026-11-02",
+      "last_seen": "2026-12-12",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "ransom",
+        "btc"
+      ],
+      "note": "Ransom payment address (deliberately invalid sample address).",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0016",
+      "type": "domain",
+      "value": "parcel-redelivery-fee.example",
+      "actor": "parcel-ghost",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-14",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "smishing",
+        "payment-page"
+      ],
+      "note": "Fake redelivery-fee page linked in the SMS.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0017",
+      "type": "url",
+      "value": "https://parcel-redelivery-fee.example/track?id=DE4471",
+      "actor": "parcel-ghost",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-14",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "smishing"
+      ],
+      "note": "Link pattern from the SMS. The id parameter changes per message.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0018",
+      "type": "ip",
+      "value": "203.0.113.9",
+      "actor": "parcel-ghost",
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-14",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "hosting"
+      ],
+      "note": "Hosts the payment pages. Shared hosting: other sites on this IP are not necessarily malicious.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0019",
+      "type": "hash",
+      "value": "49786889745560fbfaad19825c47e7f6",
+      "actor": "parcel-ghost",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-14",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "phishing-kit"
+      ],
+      "note": "MD5 of the phishing kit archive (sample hash of a harmless string).",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0020",
+      "type": "email",
+      "value": "support@parcel-redelivery-fee.example",
+      "actor": "parcel-ghost",
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-14",
+      "status": "active",
+      "confidence": "high",
+      "tags": [
+        "exfil",
+        "drop-address"
+      ],
+      "note": "Address the kit mails stolen card data to.",
+      "source": "own observation",
+      "sample": true
+    },
+    {
+      "id": "TCT-0021",
+      "type": "alias",
+      "value": "ghostparcel_admin",
+      "actor": "parcel-ghost",
+      "first_seen": "2026-11-25",
+      "last_seen": "2026-12-14",
+      "status": "active",
+      "confidence": "medium",
+      "tags": [
+        "handle",
+        "kit-seller"
+      ],
+      "note": "Handle that sells the kit in a messenger channel.",
+      "source": "own observation",
+      "sample": true
+    }
+  ]
+}
